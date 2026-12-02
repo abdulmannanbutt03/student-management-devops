@@ -2,7 +2,7 @@ import os
 from flask import Flask, render_template, request, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
 
-APP_VERSION = "v1"
+APP_VERSION = "v2"
 db = SQLAlchemy()
 
 

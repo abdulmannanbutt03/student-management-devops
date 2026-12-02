@@ -1,0 +1,39 @@
+---
+- name: Configure environment for Student Management System
+  hosts: local
+  vars:
+    app_dir: "{{ ansible_env.HOME }}/student-app-env"
+    app_port: 5000
+    app_version: v1
+
+  tasks:
+    - name: Install required dependencies
+      become: true
+      ansible.builtin.apt:
+        name:
+          - git
+          - curl
+          - python3-venv
+          - python3-pip
+        state: present
+
+    - name: Create application environment directory
+      ansible.builtin.file:
+        path: "{{ app_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Create application configuration file
+      ansible.builtin.copy:
+        dest: "{{ app_dir }}/app.env"
+        mode: "0644"
+        content: |
+          APP_NAME=StudentManagementSystem
+          APP_PORT={{ app_port }}
+          APP_VERSION={{ app_version }}
+          DATABASE_URL=postgresql+psycopg2://student:student123@db:5432/studentdb
+
+    - name: Create Python virtual environment
+      ansible.builtin.command: python3 -m venv {{ app_dir }}/venv
+      args:
+        creates: "{{ app_dir }}/venv/bin/activate"
