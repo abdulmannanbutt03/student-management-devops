@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>Edit Student</title></head>
+<body style="font-family: Arial; max-width: 800px; margin: 30px auto;">
+  <h1>Edit Student</h1>
+  <form method="post">
+    <input name="name" value="{{ s.name }}" required>
+    <input name="email" value="{{ s.email }}" required>
+    <input name="course" value="{{ s.course }}" required>
+    <button type="submit">Update</button>
+  </form>
+  <p><a href="/">Back</a></p>
+  <footer style="color:gray">Version: {{ version }}</footer>
+</body>
+</html>
