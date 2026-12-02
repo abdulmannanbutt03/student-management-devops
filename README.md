@@ -42,5 +42,3 @@ ansible-playbook -i inventory.ini playbook.yml --ask-become-pass
 ## Branching
 `main` (stable), `development` (integration), `feature/*` (merged via `--no-ff`).
 
-## Note
-AI assistance was used while preparing this assignment.
